@@ -1,0 +1,15 @@
+ehr02_description/build/
+ehr02_description/install/
+ehr02_description/log/build/
+install/
+log/
+
+# SolidWorks 导出日志
+**/export.log
+
+# USD 文件本地生成，不上库
+*.usd
+**/.asset_hash
+**/configuration/
+**/usd/
+**/usd_*/

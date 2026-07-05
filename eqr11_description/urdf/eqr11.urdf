@@ -1,0 +1,1588 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-1-g15f4949  Build Version: 1.6.7594.29634
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="eqr11">
+
+  <mujoco>
+    <compiler
+      meshdir="../meshes"
+      balanceinertia="true"
+      discardvisual="false"/>
+  </mujoco>
+
+  <!-- <link name="world"></link>
+
+  <joint name="floating_base_joint" type="floating">
+    <parent link="world" />
+    <child link="base_link" />
+  </joint> -->
+
+
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.00209249751658264 0.00649458122376617 -0.0557900598376228"
+        rpy="0 0 0" />
+      <mass
+        value="24.8577902427686" />
+      <inertia
+        ixx="0.0644941079683674"
+        ixy="1.58513506600888E-05"
+        ixz="-0.000250239442188962"
+        iyy="0.088702671415795"
+        iyz="-0.000906737034749247"
+        izz="0.110297367282535" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/base_link_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 -0.05"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.25 0.28 0.16" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="0.13 0.075 -0.135"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.02 0.01 0.015" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="-0.13 0.075 -0.135"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.02 0.01 0.015" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="0.13 -0.075 -0.135"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.02 0.01 0.015" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="-0.13 -0.075 -0.135"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.02 0.01 0.015" />
+      </geometry>
+    </collision>
+
+  </link>
+  <!-- 30kg 负载（与 eqr2.xml 中注释一致；需要时取消注释）
+  <link
+    name="load">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="30.0" />
+      <inertia
+        ixx="0.2"
+        ixy="0"
+        ixz="0"
+        iyy="0.2"
+        iyz="0"
+        izz="0.2" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.2 0.2 0.2" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.9 0.3 0.3 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.2 0.2 0.2" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="load_joint"
+    type="fixed">
+    <origin
+      xyz="0.0 0.0 0.15"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="load" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  -->
+
+  <link
+    name="fl_leg_l1">
+    <inertial>
+      <origin
+        xyz="0.0714391859236292 0.00878197462237518 0.000578016767515899"
+        rpy="0 0 0" />
+      <mass
+        value="1.56073591653108" />
+      <inertia
+        ixx="0.00185045785289161"
+        ixy="-1.10751548323114E-05"
+        ixz="2.72009699757978E-06"
+        iyy="0.00286954236313516"
+        iyz="6.08584488759631E-07"
+        izz="0.00167706954930889" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/fl_leg_l1_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0.072 0.005 0"
+        rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder
+          radius="0.065"
+          length="0.045" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="fl_leg_1"
+    type="revolute">
+    <origin
+      xyz="0.21443 0.086 -0.061"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="fl_leg_l1" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-0.785"
+      upper="0.785"
+      effort="130"
+      velocity="20" />
+  </joint>
+  <link
+    name="fl_leg_l2">
+    <inertial>
+      <origin
+        xyz="-0.043538 0.11179 0.0098558"
+        rpy="0 0 0" />
+      <mass
+        value="3.708" />
+      <inertia
+        ixx="0.0034468"
+        ixy="6.2396E-05"
+        ixz="0.00077364"
+        iyy="0.013945"
+        iyz="2.6022E-06"
+        izz="0.011286" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/fl_leg_l2_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0.09 0"
+        rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder
+          radius="0.065"
+          length="0.12" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="-0.13 0.14 0.03"
+        rpy="0.0 0 0" />
+      <geometry>
+        <box
+          size="0.11 0.05 0.05" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="fl_leg_2"
+    type="revolute">
+    <origin
+      xyz="0.0765 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="fl_leg_l1" />
+    <child
+      link="fl_leg_l2" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-3.988"
+      upper="1.457"
+      effort="150"
+      velocity="20" />
+  </joint>
+  <link
+    name="fl_leg_l3">
+    <inertial>
+      <origin
+        xyz="0.105 6.6359E-05 -0.04033"
+        rpy="0 0 0" />
+      <mass
+        value="0.50651" />
+      <inertia
+        ixx="0.000892"
+        ixy="-3.6962E-07"
+        ixz="0.0017931"
+        iyy="0.0053749"
+        iyz="-8.8577E-07"
+        izz="0.0045271" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/fl_leg_l3_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0.1 0 -0.02"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.08 0.02 0.025" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="0.18 0 -0.05"
+        rpy="0 0.70 0" />
+      <geometry>
+        <box
+          size="0.08 0.02 0.025" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="0.025 0 -0.01"
+        rpy="0 0.26 0" />
+      <geometry>
+        <box
+          size="0.063 0.025 0.025" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="-0.025 0 0.02"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.04 0.02 0.025" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="fl_leg_3"
+    type="revolute">
+    <origin
+      xyz="-0.25 0.1365 0"
+      rpy="0 0 0" />
+    <parent
+      link="fl_leg_l2" />
+    <child
+      link="fl_leg_l3" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="0"
+      upper="1.745"
+      effort="150"
+      velocity="20" />
+  </joint>
+  <link
+    name="fl_leg_lee">
+    <inertial>
+      <origin
+        xyz="0.0051241 -0.001108 -0.011339"
+        rpy="0 0 0" />
+      <mass
+        value="0.081871" />
+      <inertia
+        ixx="1.0566E-05"
+        ixy="-6.6226E-09"
+        ixz="-5.0622E-06"
+        iyy="2.3941E-05"
+        iyz="2.8421E-09"
+        izz="1.9344E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/fl_leg_lee_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <sphere
+          radius="0.035" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="fl_leg_ee"
+    type="fixed">
+    <origin
+      xyz="0.24424 0 -0.11649"
+      rpy="0 0 0" />
+    <parent
+      link="fl_leg_l3" />
+    <child
+      link="fl_leg_lee" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="fr_leg_l1">
+    <inertial>
+      <origin
+        xyz="0.0713730045244633 -0.00881293421058748 0.000548058879707103"
+        rpy="0 0 0" />
+      <mass
+        value="1.56240701146175" />
+      <inertia
+        ixx="0.00185055566040138"
+        ixy="1.07794684533992E-05"
+        ixz="4.28311414855514E-06"
+        iyy="0.00286960348567275"
+        iyz="5.70037812320122E-08"
+        izz="0.00167712654775164" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/fr_leg_l1_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0.072 -0.005 0"
+        rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder
+          radius="0.065"
+          length="0.045" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="fr_leg_1"
+    type="revolute">
+    <origin
+      xyz="0.21443 -0.086 -0.061"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="fr_leg_l1" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-0.785"
+      upper="0.785"
+      effort="130"
+      velocity="20" />
+  </joint>
+  <link
+    name="fr_leg_l2">
+    <inertial>
+      <origin
+        xyz="-0.039522 -0.1113 0.01012"
+        rpy="0 0 0" />
+      <mass
+        value="3.6588" />
+      <inertia
+        ixx="0.0034602"
+        ixy="-6.2409E-05"
+        ixz="0.00076303"
+        iyy="0.013942"
+        iyz="-2.4263E-06"
+        izz="0.011253" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/fr_leg_l2_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 -0.09 0"
+        rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder
+          radius="0.065"
+          length="0.12" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="-0.13 -0.14 0.03"
+        rpy="0.0 0 0" />
+      <geometry>
+        <box
+          size="0.11 0.05 0.05" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="fr_leg_2"
+    type="revolute">
+    <origin
+      xyz="0.0765 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="fr_leg_l1" />
+    <child
+      link="fr_leg_l2" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-3.988"
+      upper="1.457"
+      effort="150"
+      velocity="20" />
+  </joint>
+  <link
+    name="fr_leg_l3">
+    <inertial>
+      <origin
+        xyz="0.105 6.6359E-05 -0.04033"
+        rpy="0 0 0" />
+      <mass
+        value="0.50651" />
+      <inertia
+        ixx="0.000892"
+        ixy="-3.6962E-07"
+        ixz="0.0017931"
+        iyy="0.0053749"
+        iyz="-8.8577E-07"
+        izz="0.0045271" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/fr_leg_l3_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0.1 0 -0.02"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.08 0.02 0.025" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="0.18 0 -0.05"
+        rpy="0 0.70 0" />
+      <geometry>
+        <box
+          size="0.08 0.02 0.025" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="0.025 0 -0.01"
+        rpy="0 0.26 0" />
+      <geometry>
+        <box
+          size="0.063 0.025 0.025" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="-0.025 0 0.02"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.04 0.02 0.025" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="fr_leg_3"
+    type="revolute">
+    <origin
+      xyz="-0.25 -0.1365 0"
+      rpy="0 0 0" />
+    <parent
+      link="fr_leg_l2" />
+    <child
+      link="fr_leg_l3" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="0"
+      upper="1.745"
+      effort="150"
+      velocity="20" />
+  </joint>
+  <link
+    name="fr_leg_lee">
+    <inertial>
+      <origin
+        xyz="0.0051241 -0.001108 -0.011339"
+        rpy="0 0 0" />
+      <mass
+        value="0.081871" />
+      <inertia
+        ixx="1.0566E-05"
+        ixy="-6.6208E-09"
+        ixz="-5.0622E-06"
+        iyy="2.3941E-05"
+        iyz="2.8432E-09"
+        izz="1.9344E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/fr_leg_lee_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <sphere
+          radius="0.035" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="fr_leg_ee"
+    type="fixed">
+    <origin
+      xyz="0.24424 0 -0.11649"
+      rpy="0 0 0" />
+    <parent
+      link="fr_leg_l3" />
+    <child
+      link="fr_leg_lee" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="hl_leg_l1">
+    <inertial>
+      <origin
+        xyz="-0.0712264615708005 0.00884344600768683 0.000673356882207932"
+        rpy="0 0 0" />
+      <mass
+        value="1.56498485334129" />
+      <inertia
+        ixx="0.00185054702269863"
+        ixy="1.07133122662838E-05"
+        ixz="-2.00928743040866E-06"
+        iyy="0.00287975024001435"
+        iyz="-5.53152424932625E-08"
+        izz="0.00168719592363199" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/hl_leg_l1_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="-0.072 0.005 0"
+        rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder
+          radius="0.065"
+          length="0.045" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="hl_leg_1"
+    type="revolute">
+    <origin
+      xyz="-0.21457 0.086 -0.061"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="hl_leg_l1" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-0.785"
+      upper="0.785"
+      effort="130"
+      velocity="20" />
+  </joint>
+  <link
+    name="hl_leg_l2">
+    <inertial>
+      <origin
+        xyz="-0.043538 0.11179 0.0098558"
+        rpy="0 0 0" />
+      <mass
+        value="3.708" />
+      <inertia
+        ixx="0.0034469"
+        ixy="6.2396E-05"
+        ixz="0.00077365"
+        iyy="0.013945"
+        iyz="2.6012E-06"
+        izz="0.011286" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/hl_leg_l2_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0.09 0"
+        rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder
+          radius="0.065"
+          length="0.12" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="-0.13 0.14 0.03"
+        rpy="0.0 0 0" />
+      <geometry>
+        <box
+          size="0.11 0.05 0.05" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="hl_leg_2"
+    type="revolute">
+    <origin
+      xyz="-0.0765 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="hl_leg_l1" />
+    <child
+      link="hl_leg_l2" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-3.988"
+      upper="1.457"
+      effort="150"
+      velocity="20" />
+  </joint>
+  <link
+    name="hl_leg_l3">
+    <inertial>
+      <origin
+        xyz="0.105 6.6359E-05 -0.04033"
+        rpy="0 0 0" />
+      <mass
+        value="0.50651" />
+      <inertia
+        ixx="0.000892"
+        ixy="-3.6962E-07"
+        ixz="0.0017931"
+        iyy="0.0053749"
+        iyz="-8.8577E-07"
+        izz="0.0045271" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/hl_leg_l3_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0.1 0 -0.02"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.08 0.02 0.025" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="0.18 0 -0.05"
+        rpy="0 0.70 0" />
+      <geometry>
+        <box
+          size="0.08 0.02 0.025" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="0.025 0 -0.01"
+        rpy="0 0.26 0" />
+      <geometry>
+        <box
+          size="0.063 0.025 0.025" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="-0.025 0 0.02"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.04 0.02 0.025" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="hl_leg_3"
+    type="revolute">
+    <origin
+      xyz="-0.25 0.1365 0"
+      rpy="0 0 0" />
+    <parent
+      link="hl_leg_l2" />
+    <child
+      link="hl_leg_l3" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="0"
+      upper="1.745"
+      effort="150"
+      velocity="20" />
+  </joint>
+  <link
+    name="hl_leg_lee">
+    <inertial>
+      <origin
+        xyz="0.0051241 -0.000108 -0.011339"
+        rpy="0 0 0" />
+      <mass
+        value="0.081871" />
+      <inertia
+        ixx="1.0566E-05"
+        ixy="-6.6209E-09"
+        ixz="-5.0622E-06"
+        iyy="2.3941E-05"
+        iyz="2.8432E-09"
+        izz="1.9344E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/hl_leg_lee_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <sphere
+          radius="0.035" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="hl_leg_ee"
+    type="fixed">
+    <origin
+      xyz="0.24424 0 -0.11649"
+      rpy="0 0 0" />
+    <parent
+      link="hl_leg_l3" />
+    <child
+      link="hl_leg_lee" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="hr_leg_l1">
+    <inertial>
+      <origin
+        xyz="-0.0712264551566958 -0.00891311432088902 0.000880106265217728"
+        rpy="0 0 0" />
+      <mass
+        value="1.56498509967442" />
+      <inertia
+        ixx="0.00185054704736359"
+        ixy="-1.07133100492688E-05"
+        ixz="4.0019997995556E-06"
+        iyy="0.00287975025246498"
+        iyz="-2.02806766922025E-07"
+        izz="0.00168719593916536" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/hr_leg_l1_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="-0.072 -0.005 0"
+        rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder
+          radius="0.065"
+          length="0.045" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="hr_leg_1"
+    type="revolute">
+    <origin
+      xyz="-0.21457 -0.086 -0.061"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="hr_leg_l1" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-0.785"
+      upper="0.785"
+      effort="130"
+      velocity="20" />
+  </joint>
+  <link
+    name="hr_leg_l2">
+    <inertial>
+      <origin
+        xyz="-0.039522 -0.1113 0.01012"
+        rpy="0 0 0" />
+      <mass
+        value="3.6588" />
+      <inertia
+        ixx="0.0034602"
+        ixy="-6.2409E-05"
+        ixz="0.00076303"
+        iyy="0.013942"
+        iyz="-2.4263E-06"
+        izz="0.011253" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/hr_leg_l2_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 -0.09 0"
+        rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder
+          radius="0.065"
+          length="0.12" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="-0.13 -0.14 0.03"
+        rpy="0.0 0 0" />
+      <geometry>
+        <box
+          size="0.11 0.05 0.05" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="hr_leg_2"
+    type="revolute">
+    <origin
+      xyz="-0.0765 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="hr_leg_l1" />
+    <child
+      link="hr_leg_l2" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-3.988"
+      upper="1.457"
+      effort="150"
+      velocity="20" />
+  </joint>
+  <link
+    name="hr_leg_l3">
+    <inertial>
+      <origin
+        xyz="0.105 6.6359E-05 -0.04033"
+        rpy="0 0 0" />
+      <mass
+        value="0.50651" />
+      <inertia
+        ixx="0.000892"
+        ixy="-3.6962E-07"
+        ixz="0.0017931"
+        iyy="0.0053749"
+        iyz="-8.8577E-07"
+        izz="0.0045271" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/hr_leg_l3_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0.1 0 -0.02"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.08 0.02 0.025" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="0.18 0 -0.05"
+        rpy="0 0.70 0" />
+      <geometry>
+        <box
+          size="0.08 0.02 0.025" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="0.025 0 -0.01"
+        rpy="0 0.26 0" />
+      <geometry>
+        <box
+          size="0.063 0.025 0.025" />
+      </geometry>
+    </collision>
+
+    <collision>
+      <origin
+        xyz="-0.025 0 0.02"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.04 0.02 0.025" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="hr_leg_3"
+    type="revolute">
+    <origin
+      xyz="-0.25 -0.1365 0"
+      rpy="0 0 0" />
+    <parent
+      link="hr_leg_l2" />
+    <child
+      link="hr_leg_l3" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="0"
+      upper="1.745"
+      effort="150"
+      velocity="20" />
+  </joint>
+  <link
+    name="hr_leg_lee">
+    <inertial>
+      <origin
+        xyz="0.0051241 -0.000108 -0.011339"
+        rpy="0 0 0" />
+      <mass
+        value="0.081871" />
+      <inertia
+        ixx="1.0566E-05"
+        ixy="-6.6204E-09"
+        ixz="-5.0622E-06"
+        iyy="2.3941E-05"
+        iyz="2.8434E-09"
+        izz="1.9344E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/hr_leg_lee_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <sphere
+          radius="0.035" />
+      </geometry>
+    </collision>
+
+  </link>
+  <joint
+    name="hr_leg_ee"
+    type="fixed">
+    <origin
+      xyz="0.24424 0 -0.11649"
+      rpy="0 0 0" />
+    <parent
+      link="hr_leg_l3" />
+    <child
+      link="hr_leg_lee" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="lidar_l1">
+    <inertial>
+      <origin
+        xyz="-0.571851 -6.65294358029311E-06 -0.459221"
+        rpy="0 0 0" />
+      <mass
+        value="0.252636" />
+      <inertia
+        ixx="0.000111081"
+        ixy="1.8250984196741E-08"
+        ixz="-4.37841772659162E-06"
+        iyy="8.58958919830984E-05"
+        iyz="-1.00177615140826E-08"
+        izz="8.56548417333791E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/lidar_l1_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.94118 0.67451 0.11765 1" />
+      </material>
+    </visual>
+    <!--
+<collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.1 0.09 0.045" />
+      </geometry>
+    </collision>
+    -->
+
+  </link>
+  <joint
+    name="lidar_1"
+    type="fixed">
+    <origin
+      xyz="-0.3612 0 -0.026671"
+      rpy="0 0.69813 -3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="lidar_l1" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="lidar_l2">
+    <inertial>
+      <origin
+        xyz="-0.571851 -6.65854854997594E-06 -0.459221"
+        rpy="0 0 0" />
+      <mass
+        value="0.252636" />
+      <inertia
+        ixx="0.000111081"
+        ixy="1.82265731879855E-08"
+        ixz="-4.37840276423996E-06"
+        iyy="8.58959293304934E-05"
+        iyz="-1.00248990488452E-08"
+        izz="8.56548088553508E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/lidar_l2_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.94118 0.67451 0.11765 1" />
+      </material>
+    </visual>
+    <!--
+<collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.1 0.09 0.045" />
+      </geometry>
+    </collision>
+    -->
+
+  </link>
+  <joint
+    name="lidar_2"
+    type="fixed">
+    <origin
+      xyz="0.36107 0 -0.026671"
+      rpy="0 0.69813 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="lidar_l2" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="gemini_335le_l1">
+    <inertial>
+      <origin
+        xyz="0.0488845 0.000948885 -0.0319008"
+        rpy="0 0 0" />
+      <mass
+        value="0.289317" />
+      <inertia
+        ixx="5.96074467924158E-05"
+        ixy="1.9915574502997E-06"
+        ixz="1.49218704680023E-05"
+        iyy="0.000407725"
+        iyz="6.95894237164571E-07"
+        izz="0.000402808" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/gemini_335le_l1_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <!--
+<collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.09 0.03 0.02" />
+      </geometry>
+    </collision>
+    -->
+
+  </link>
+  <joint
+    name="gemini_335le_1"
+    type="fixed">
+    <origin
+      xyz="0.42493 0.0475 -0.097878"
+      rpy="-2.2689 0 -1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="gemini_335le_l1" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="gemini_335le_l2">
+    <inertial>
+      <origin
+        xyz="0.0488831 0.0101513 -0.0302556"
+        rpy="0 0 0" />
+      <mass
+        value="0.289336" />
+      <inertia
+        ixx="5.96091858131544E-05"
+        ixy="-2.41249228375497E-06"
+        ixz="1.48589092133366E-05"
+        iyy="0.000406938"
+        iyz="1.94284371085934E-06"
+        izz="0.00040362" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/gemini_335le_l2_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <!--
+<collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.09 0.03 0.02" />
+      </geometry>
+    </collision>
+    -->
+
+  </link>
+  <joint
+    name="gemini_335le_2"
+    type="fixed">
+    <origin
+      xyz="-0.42506 -0.0475 -0.097878"
+      rpy="-2.5629 0 1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="gemini_335le_l2" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="gemini_336_l1">
+    <inertial>
+      <origin
+        xyz="0.0109858 -4.20670539290624E-05 -0.0108624"
+        rpy="0 0 0" />
+      <mass
+        value="0.216375" />
+      <inertia
+        ixx="2.30371057746938E-05"
+        ixy="-3.45347426138374E-08"
+        ixz="6.51512194896257E-08"
+        iyy="0.000140618"
+        iyz="-3.51915087736276E-08"
+        izz="0.000139936" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/gemini_336_l1_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <!--
+<collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.05 0.04 0.03" />
+      </geometry>
+    </collision>
+    -->
+
+  </link>
+  <joint
+    name="gemini_336_1"
+    type="fixed">
+    <origin
+      xyz="-0.081566 -0.15201 -0.0051119"
+      rpy="-2.0944 0 3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="gemini_336_l1" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="gemini_336_l2">
+    <inertial>
+      <origin
+        xyz="0.0109869 -4.80352154208497E-05 -0.010863"
+        rpy="0 0 0" />
+      <mass
+        value="0.216361" />
+      <inertia
+        ixx="2.30368111077859E-05"
+        ixy="-3.00267813670399E-08"
+        ixz="6.49138671152181E-08"
+        iyy="0.000140625"
+        iyz="-3.51680001191217E-08"
+        izz="0.000139942" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://eqr11_description/meshes/gemini_336_l2_simplified.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <!--
+<collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.05 0.04 0.03" />
+      </geometry>
+    </collision>
+    -->
+
+  </link>
+  <joint
+    name="gemini_336_2"
+    type="fixed">
+    <origin
+      xyz="-0.10357 0.15201 -0.0051119"
+      rpy="-2.0944 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="gemini_336_l2" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>
